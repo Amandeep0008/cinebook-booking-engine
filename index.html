@@ -1,0 +1,153 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>CineBook - Movie Ticket Booking</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <div class="container">
+      <header class="header">
+        <div class="logo">
+          <span class="logo-icon">🎬</span>
+          <span class="logo-text">CineBook</span>
+        </div>
+        <p class="tagline">
+          Avengers: Endgame Reloaded &nbsp;•&nbsp; 7:30 PM &nbsp;•&nbsp; Screen
+          3
+        </p>
+      </header>
+
+      <main class="main-card">
+        <div class="screen-wrap">
+          <div class="screen"></div>
+          <p class="screen-label">SCREEN</p>
+        </div>
+
+        <div class="grid" id="grid"></div>
+
+        <div class="legend">
+          <div class="legend-item">
+            <span class="dot available"></span> Available
+          </div>
+          <div class="legend-item">
+            <span class="dot premium"></span> Premium
+          </div>
+          <div class="legend-item">
+            <span class="dot selected"></span> Selected
+          </div>
+          <div class="legend-item"><span class="dot booked"></span> Booked</div>
+        </div>
+
+        <div class="summary">
+          <div class="summary-item">
+            <p class="summary-label">Selected seats</p>
+            <p class="summary-value" id="selectedSeats">—</p>
+          </div>
+          <div class="summary-item">
+            <p class="summary-label">Price</p>
+            <p class="summary-value">₹<span id="totalPrice">0</span></p>
+          </div>
+          <div class="summary-item">
+            <p class="summary-label">Total revenue</p>
+            <p class="summary-value">₹<span id="totalRevenue">0</span></p>
+          </div>
+        </div>
+
+        <div class="actions">
+          <button class="btn btn-primary" id="bookBtn">Proceed to pay</button>
+          <button class="btn btn-secondary" id="clearBtn">
+            Clear selection
+          </button>
+        </div>
+
+        <p class="toast" id="toast"></p>
+
+        <!-- My Bookings Section -->
+        <div
+          class="bookings-section"
+          id="bookingsSection"
+          style="display: none"
+        >
+          <h3 class="bookings-title">My bookings</h3>
+          <div class="bookings-list" id="bookingsList"></div>
+        </div>
+      </main>
+
+      <footer class="footer">Built with HTML, CSS &amp; JavaScript</footer>
+    </div>
+
+    <!-- Payment Modal -->
+    <div class="modal-overlay" id="modalOverlay">
+      <div class="modal">
+        <div class="modal-header">
+          <h3>Payment details</h3>
+          <button class="modal-close" id="modalClose">✕</button>
+        </div>
+
+        <div class="modal-body">
+          <div class="pay-summary">
+            <span>Seats: <span id="modalSeats">—</span></span>
+            <span class="pay-amount">₹<span id="modalAmount">0</span></span>
+          </div>
+
+          <div class="form-group">
+            <label>Card number</label>
+            <input
+              type="text"
+              id="cardNumber"
+              placeholder="1234 5678 9012 3456"
+              maxlength="19"
+            />
+          </div>
+
+          <div class="form-row">
+            <div class="form-group">
+              <label>Expiry</label>
+              <input
+                type="text"
+                id="cardExpiry"
+                placeholder="MM/YY"
+                maxlength="5"
+              />
+            </div>
+            <div class="form-group">
+              <label>CVV</label>
+              <input type="text" id="cardCvv" placeholder="123" maxlength="3" />
+            </div>
+          </div>
+
+          <div class="form-group">
+            <label>Cardholder name</label>
+            <input type="text" id="cardName" placeholder="John Doe" />
+          </div>
+
+          <button class="btn btn-primary pay-btn" id="payBtn">
+            Pay ₹<span id="payBtnAmount">0</span>
+          </button>
+          <p class="demo-note">
+            This is a demo payment form — no real transaction occurs.
+          </p>
+        </div>
+      </div>
+    </div>
+
+    <!-- Success Modal -->
+    <div class="modal-overlay" id="successOverlay">
+      <div class="modal success-modal">
+        <div class="success-icon">✓</div>
+        <h3>Booking confirmed!</h3>
+        <p id="successDetails">Seats booked successfully.</p>
+        <button class="btn btn-primary" id="successClose">Done</button>
+      </div>
+    </div>
+
+    <script src="script.js"></script>
+  </body>
+</html>
