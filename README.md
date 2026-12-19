@@ -1,56 +1,29 @@
-CineBook
+# CineBook
 
-An interactive movie ticket booking web application built with Vanilla JavaScript, featuring dynamic tiered seat pricing, a validated checkout flow, persistent bookings, and a built-in rule-based assistant (CineBot).
+[Open CineBook](https://cinebook-booking-engine.vercel.app/) to try a 40-seat movie booking demo built with HTML, CSS and JavaScript. No account or card details are required.
 
-🔗 Live Demo: cinebook-booking-engine.vercel.app
+## Try it
 
+1. Pick A1, C1 and E1. The three prices add up to ₹650.
+2. Choose **Review booking**. The seats are held for five minutes. Open another tab in the same browser profile to see the hold.
+3. Close the dialog to release the hold, or confirm and refresh the page. Confirmed seats remain booked.
+4. Cancel an individual seat under **Bookings on this browser**. The booked value updates in both tabs.
 
-✨ Key Features
+## Run locally
 
-Interactive Seat-Booking Engine: Tracks seat availability and selection state using a 2D array, with dynamic pricing across Premium, Standard, and Economy tiers.
+From the repository root, start a static server. For example, with Python installed, run the following command and open [localhost:8000](http://localhost:8000).
 
-Simulated Checkout & Validation: Includes real-time input formatting and validation for card number, expiry date, and CVV before confirming a booking.
+```sh
+python -m http.server 8000
+```
 
-CineBot (Rule-Based Assistant): Built-in keyword-driven chatbot that answers common booking questions with timed response delays to simulate asynchronous API behavior.
+With Node.js 22 or later, run `node --test booking.test.js`. No packages are needed. Tests cover seat prices, overlapping selections, expiry, restoration and cancellation.
 
-Persistent State: Saves confirmed bookings and updated seat availability in localStorage so selections persist across page reloads.
+## How it works
 
-🛠️ Tech Stack
+- `booking.js` defines the three row prices, validates saved seats and checks the entire selection before creating or confirming a hold.
+- `script.js` updates the seat map and totals. It saves bookings and timed holds in localStorage. Closing the page during checkout leaves the seats held until the timer expires.
+- Tabs on the same origin listen for storage changes. Where Web Locks are available, a lock serializes changes across tabs. Other browsers recheck the saved state, but simultaneous writes can still race.
+- This simulation uses a single show and one browser profile. Clearing site data removes the bookings. A shared reservation service with a database transaction would be needed to coordinate different devices. No payments are taken.
 
-Markup & Styling: HTML5, CSS3
-
-Logic & DOM Manipulation: Vanilla JavaScript (ES6+)
-
-Persistence: Browser localStorage API
-
-Deployment: Vercel
-
-⚙️ Running Locally
-
-No package installation or build step is required to run CineBook locally.
-
-1. Clone the repository
-
-git clone https://github.com/Amandeep0008/cinebook-booking-engine
-cd <cinebook-repo>
-
-
-2. Run the app
-
-Open index.html directly in your browser, or run a local static server (such as the Live Server extension in VS Code):
-
-# Optional: serve locally using npx
-npx serve .
-
-
-🧠 What I Learned
-
-Modeling a theater seating layout with a 2D array to cleanly handle seat states (available, selected, booked) and tier-based pricing calculations.
-
-Writing client-side form formatting and validation logic for payment inputs without relying on third-party libraries.
-
-Simulating realistic asynchronous UI interactions (typing delays and state updates) for the rule-based CineBot assistant.
-
-📄 License
-
-This project is open source and available under the MIT License.
+`MovieTicketBooking.java` is a separate console exercise. The web app runs independently.

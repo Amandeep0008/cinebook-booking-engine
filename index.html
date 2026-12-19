@@ -30,7 +30,7 @@
           <p class="screen-label">SCREEN</p>
         </div>
 
-        <div class="grid" id="grid"></div>
+        <div class="grid" role="group" aria-label="Choose seats" id="grid"></div>
 
         <div class="legend">
           <div class="legend-item">
@@ -42,10 +42,11 @@
           <div class="legend-item">
             <span class="dot selected"></span> Selected
           </div>
+          <div class="legend-item"><span class="dot held"></span> Held</div>
           <div class="legend-item"><span class="dot booked"></span> Booked</div>
         </div>
 
-        <div class="summary">
+        <div class="summary" aria-live="polite">
           <div class="summary-item">
             <p class="summary-label">Selected seats</p>
             <p class="summary-value" id="selectedSeats">—</p>
@@ -55,19 +56,19 @@
             <p class="summary-value">₹<span id="totalPrice">0</span></p>
           </div>
           <div class="summary-item">
-            <p class="summary-label">Total revenue</p>
+            <p class="summary-label">Booked value</p>
             <p class="summary-value">₹<span id="totalRevenue">0</span></p>
           </div>
         </div>
 
         <div class="actions">
-          <button class="btn btn-primary" id="bookBtn">Proceed to pay</button>
+          <button class="btn btn-primary" id="bookBtn">Review booking</button>
           <button class="btn btn-secondary" id="clearBtn">
             Clear selection
           </button>
         </div>
 
-        <p class="toast" id="toast"></p>
+        <p class="toast" role="status" id="toast"></p>
 
         <!-- My Bookings Section -->
         <div
@@ -75,79 +76,36 @@
           id="bookingsSection"
           style="display: none"
         >
-          <h3 class="bookings-title">My bookings</h3>
+          <h3 class="bookings-title">Bookings on this browser</h3>
           <div class="bookings-list" id="bookingsList"></div>
         </div>
       </main>
 
-      <footer class="footer">Built with HTML, CSS &amp; JavaScript</footer>
+      <footer class="footer">Demo only. Bookings are saved in this browser.</footer>
     </div>
 
-    <!-- Payment Modal -->
-    <div class="modal-overlay" id="modalOverlay">
-      <div class="modal">
-        <div class="modal-header">
-          <h3>Payment details</h3>
-          <button class="modal-close" id="modalClose">✕</button>
-        </div>
-
-        <div class="modal-body">
-          <div class="pay-summary">
-            <span>Seats: <span id="modalSeats">—</span></span>
-            <span class="pay-amount">₹<span id="modalAmount">0</span></span>
-          </div>
-
-          <div class="form-group">
-            <label>Card number</label>
-            <input
-              type="text"
-              id="cardNumber"
-              placeholder="1234 5678 9012 3456"
-              maxlength="19"
-            />
-          </div>
-
-          <div class="form-row">
-            <div class="form-group">
-              <label>Expiry</label>
-              <input
-                type="text"
-                id="cardExpiry"
-                placeholder="MM/YY"
-                maxlength="5"
-              />
-            </div>
-            <div class="form-group">
-              <label>CVV</label>
-              <input type="text" id="cardCvv" placeholder="123" maxlength="3" />
-            </div>
-          </div>
-
-          <div class="form-group">
-            <label>Cardholder name</label>
-            <input type="text" id="cardName" placeholder="John Doe" />
-          </div>
-
-          <button class="btn btn-primary pay-btn" id="payBtn">
-            Pay ₹<span id="payBtnAmount">0</span>
-          </button>
-          <p class="demo-note">
-            This is a demo payment form — no real transaction occurs.
-          </p>
-        </div>
+    <dialog class="modal" id="modalOverlay" aria-labelledby="checkoutTitle">
+      <div class="modal-header">
+        <h3 id="checkoutTitle">Review booking</h3>
+        <button class="modal-close" id="modalClose" aria-label="Release seats and close">✕</button>
       </div>
-    </div>
-
-    <!-- Success Modal -->
-    <div class="modal-overlay" id="successOverlay">
-      <div class="modal success-modal">
-        <div class="success-icon">✓</div>
-        <h3>Booking confirmed!</h3>
-        <p id="successDetails">Seats booked successfully.</p>
-        <button class="btn btn-primary" id="successClose">Done</button>
+      <div class="pay-summary">
+        <span>Seats <strong id="modalSeats"></strong></span>
+        <span class="pay-amount">₹<span id="modalAmount"></span></span>
       </div>
-    </div>
+      <p class="hold-note">Seats held for <strong id="timeLeft" role="timer"></strong></p>
+      <button class="btn btn-primary pay-btn" id="payBtn">Confirm demo booking</button>
+      <p class="demo-note">No payment will be taken.</p>
+    </dialog>
 
+    <dialog class="modal success-modal" id="successOverlay" aria-labelledby="successTitle">
+      <div class="success-icon" aria-hidden="true">✓</div>
+      <h3 id="successTitle">Demo booking confirmed</h3>
+      <p id="successDetails"></p>
+      <button class="btn btn-primary" id="successClose">Done</button>
+    </dialog>
+
+    <script src="booking.js"></script>
     <script src="script.js"></script>
   </body>
 </html>
