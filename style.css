@@ -69,7 +69,7 @@ body {
 .screen-label {
   font-size: 11px;
   letter-spacing: 4px;
-  color: #8a85b8;
+  color: #c5c1ea;
 }
 
 .grid {
@@ -90,7 +90,7 @@ body {
   width: 18px;
   font-size: 13px;
   font-weight: 600;
-  color: #8a85b8;
+  color: #c5c1ea;
   text-align: center;
 }
 
@@ -134,23 +134,10 @@ body {
   box-shadow: 0 4px 12px rgba(108, 99, 255, 0.5);
 }
 
-.seat.booked {
-  background: rgba(255, 255, 255, 0.03);
-  border: 1px solid rgba(255, 255, 255, 0.05);
-  color: #5a5670;
-  cursor: pointer;
-}
-
-.seat.booked:hover {
-  background: rgba(255, 99, 99, 0.15);
-  border: 1px solid rgba(255, 99, 99, 0.4);
-  color: #ff8080;
-}
-
 .legend {
   display: flex;
   justify-content: center;
-  gap: 18px;
+  gap: 12px;
   flex-wrap: wrap;
   margin-bottom: 24px;
   font-size: 12px;
@@ -181,12 +168,12 @@ body {
   background: #6c63ff;
 }
 .dot.booked {
-  background: #5a5670;
+  background: #757195;
 }
 
 .summary {
   display: grid;
-  grid-template-columns: repeat(3, 1fr);
+  grid-template-columns: repeat(3, minmax(0, 1fr));
   gap: 10px;
   margin-bottom: 20px;
 }
@@ -201,7 +188,7 @@ body {
 
 .summary-label {
   font-size: 11px;
-  color: #8a85b8;
+  color: #c5c1ea;
   margin-bottom: 4px;
 }
 
@@ -279,7 +266,7 @@ body {
   text-align: center;
   margin-top: 20px;
   font-size: 12px;
-  color: #6a649a;
+  color: #c5c1ea;
 }
 
 @media (max-width: 480px) {
@@ -298,8 +285,6 @@ body {
     font-size: 14px;
   }
 }
-/* ===== Add these new styles to your existing style.css ===== */
-
 .bookings-section {
   margin-top: 24px;
   padding-top: 20px;
@@ -330,25 +315,6 @@ body {
   font-size: 13px;
 }
 
-.booking-info {
-  display: flex;
-  gap: 10px;
-  align-items: center;
-}
-
-.booking-seat {
-  background: #6c63ff;
-  color: #fff;
-  font-weight: 600;
-  border-radius: 6px;
-  padding: 3px 8px;
-  font-size: 12px;
-}
-
-.booking-price {
-  color: #8a85b8;
-}
-
 .cancel-btn {
   background: rgba(248, 113, 113, 0.12);
   color: #f87171;
@@ -368,32 +334,20 @@ body {
 
 /* ===== Modal styles ===== */
 
-.modal-overlay {
-  display: none;
-  position: fixed;
-  top: 0;
-  left: 0;
-  right: 0;
-  bottom: 0;
+.modal::backdrop {
   background: rgba(15, 12, 41, 0.75);
   backdrop-filter: blur(4px);
-  align-items: center;
-  justify-content: center;
-  z-index: 999;
-  padding: 16px;
 }
-
-.modal-overlay.show {
-  display: flex;
-}
-
 .modal {
+  margin: auto;
+  color: white;
+  max-height: 90vh;
   background: #1a1733;
   border: 1px solid rgba(255, 255, 255, 0.1);
   border-radius: 16px;
   padding: 24px;
   width: 100%;
-  max-width: 380px;
+  max-width: min(380px, 92vw);
 }
 
 .modal-header {
@@ -438,43 +392,6 @@ body {
   color: #fff;
 }
 
-.form-group {
-  margin-bottom: 14px;
-  flex: 1;
-}
-
-.form-row {
-  display: flex;
-  gap: 10px;
-}
-
-.form-group label {
-  display: block;
-  font-size: 12px;
-  color: #8a85b8;
-  margin-bottom: 6px;
-}
-
-.form-group input {
-  width: 100%;
-  padding: 11px 12px;
-  border-radius: 8px;
-  border: 1px solid rgba(255, 255, 255, 0.12);
-  background: rgba(255, 255, 255, 0.04);
-  color: #fff;
-  font-size: 14px;
-  font-family: "Poppins", sans-serif;
-}
-
-.form-group input:focus {
-  outline: none;
-  border-color: #6c63ff;
-}
-
-.form-group input::placeholder {
-  color: #5a5670;
-}
-
 .pay-btn {
   width: 100%;
   margin-top: 6px;
@@ -483,7 +400,7 @@ body {
 .demo-note {
   text-align: center;
   font-size: 11px;
-  color: #6a649a;
+  color: #c5c1ea;
   margin-top: 12px;
 }
 
@@ -491,7 +408,7 @@ body {
 
 .success-modal {
   text-align: center;
-  max-width: 320px;
+  max-width: min(320px, 92vw);
 }
 
 .success-icon {
@@ -517,4 +434,37 @@ body {
   font-size: 13px;
   color: #b3aef0;
   margin-bottom: 18px;
+}
+
+.seat.booked {
+  background: #595574;
+  cursor: not-allowed;
+}
+.seat.held, .dot.held {
+  background: #2f9696;
+  cursor: not-allowed;
+}
+.row-price {
+  min-width: 38px;
+  font-size: 12px;
+  color: #d0cdee;
+  text-align: right;
+}
+.hold-note {
+  text-align: center;
+  margin-bottom: 10px;
+  font-size: 14px;
+}
+.pay-summary { gap: 12px; }
+.summary-value { overflow-wrap: anywhere; }
+.btn:disabled { opacity: 0.52; cursor: default; }
+button:focus-visible { outline: 3px solid #fff; outline-offset: 3px; }
+@media (max-width: 480px) {
+  body { padding: 24px 8px; }
+  .main-card { padding: 22px 8px; }
+  .row { gap: clamp(3px, 1.2vw, 5px); }
+  .row-label { width: 12px; }
+  .row-price { min-width: 32px; font-size: 11px; }
+  .btn { padding: 12px 6px; font-size: 13px; }
+  .summary { gap: 5px; }
 }
